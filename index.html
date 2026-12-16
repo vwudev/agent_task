@@ -16,6 +16,7 @@
     <script type="module" src="./JS/app.js"></script>
   </head>
   <body>
+    <div class="app-notification" id="appNotification" role="status" aria-live="polite" hidden></div>
     <div class="app-shell">
       <aside class="sidebar" id="sidebar" aria-label="Conversation navigation">
         <a class="brand" href="#/chat" aria-label="VwuAI home">
@@ -53,6 +54,10 @@
           <div class="topbar-title">
             <span class="mobile-brand" aria-hidden="true">VwuAI</span>
             <span class="topbar-caption" id="activeConversationTitle">Private AI, on your terms</span>
+            <span class="network-indicator" id="networkIndicator" data-online="true" role="status" aria-live="polite">
+              <span class="network-dot" aria-hidden="true"></span>
+              <span id="networkIndicatorLabel">Online</span>
+            </span>
           </div>
           <div class="topbar-actions">
             <button class="button button-icon mobile-history-button" id="mobileHistoryButton" type="button"
@@ -71,15 +76,47 @@
                 <span class="chevron" aria-hidden="true">⌄</span>
               </button>
               <section class="model-notice" id="modelNotice" aria-labelledby="modelPanelTitle" hidden>
-                <h2 id="modelPanelTitle">Llama 3.2 1B Instruct</h2>
-                <p>Model files are downloaded from Hugging Face and run in this browser. The first load requires an internet connection and enough GPU resources.</p>
+                <h2 id="modelPanelTitle">Model manager</h2>
+                <label class="model-field-label" for="modelSearchInput">Search verified WebLLM models</label>
+                <input class="model-field" id="modelSearchInput" type="search" placeholder="Search models…" autocomplete="off">
+                <label class="model-field-label" for="webllmModelSelect">Verified WebLLM model</label>
+                <select class="model-field" id="webllmModelSelect"></select>
+                <p class="model-description" id="modelDescription"></p>
                 <progress class="model-progress" id="modelProgress" max="1" hidden></progress>
                 <p class="model-status" id="modelStatus" role="status">Load the local model to enable inference.</p>
                 <div class="model-actions">
                   <button class="button button-check" id="loadModelButton" type="button">Load model</button>
                   <button class="button button-check" id="unloadModelButton" type="button" hidden>Unload model</button>
+                  <button class="button button-check" id="cancelModelLoadButton" type="button" hidden>Cancel load</button>
                 </div>
-                <p class="model-disclaimer">Model availability depends on your browser, GPU, network, and local storage limits.</p>
+                <button class="button button-check model-cache-delete" id="deleteWebllmCacheButton" type="button" hidden>Remove cached model</button>
+                <p class="model-disclaimer" id="modelDisclaimer">Download size is shown only when verified. Model fit depends on browser, GPU, and available storage.</p>
+                <section class="custom-model-section" aria-labelledby="customModelTitle">
+                  <h3 id="customModelTitle">Import GGUF</h3>
+                  <label class="model-field-label" for="ggufFilesInput">Choose local GGUF file(s)</label>
+                  <input class="model-field model-file-input" id="ggufFilesInput" type="file" accept=".gguf,application/octet-stream" multiple>
+                  <button class="button button-check model-full-button" id="loadLocalGgufButton" type="button">Load selected GGUF</button>
+                  <form id="huggingFaceModelForm">
+                    <label class="model-field-label" for="huggingFaceRepoInput">Or find a public Hugging Face GGUF</label>
+                    <div class="model-inline-field">
+                      <input class="model-field" id="huggingFaceRepoInput" type="text" placeholder="owner/model-name" autocomplete="off" spellcheck="false">
+                      <button class="button button-check" id="findHuggingFaceModelButton" type="submit">Find</button>
+                    </div>
+                  </form>
+                  <p class="model-status" id="huggingFaceModelStatus" role="status"></p>
+                  <label class="model-field-label" for="huggingFaceGgufSelect" id="huggingFaceFileLabel" hidden>GGUF file</label>
+                  <select class="model-field" id="huggingFaceGgufSelect" hidden></select>
+                  <button class="button button-check model-full-button" id="loadHuggingFaceModelButton" type="button" hidden>Download and load GGUF</button>
+                </section>
+                <section class="model-cache-section" aria-labelledby="cachedModelsTitle">
+                  <div class="model-cache-header">
+                    <h3 id="cachedModelsTitle">Browser model cache</h3>
+                    <button class="button button-check" id="refreshModelCacheButton" type="button">Refresh</button>
+                  </div>
+                  <ul class="cached-model-list" id="cachedModelList">
+                    <li>Cache details appear after a runtime is initialized.</li>
+                  </ul>
+                </section>
               </section>
             </div>
             <button class="button button-icon theme-button" id="themeButton" type="button"
@@ -149,6 +186,24 @@
           <button class="button theme-option" type="button" data-theme-choice="light">Light</button>
           <button class="button theme-option" type="button" data-theme-choice="dark">Dark</button>
         </div>
+        <section class="storage-panel" aria-labelledby="storagePanelTitle">
+          <div>
+            <h3 id="storagePanelTitle">Local data</h3>
+            <p id="localStorageStatus">Conversations are saved in IndexedDB on this device.</p>
+          </div>
+          <dl class="storage-summary">
+            <div><dt>Estimated usage</dt><dd id="settingsStorageUsage">Not checked</dd></div>
+            <div><dt>Estimated quota</dt><dd id="settingsStorageQuota">Not checked</dd></div>
+          </dl>
+          <div class="storage-actions">
+            <button class="button button-check" id="exportConversationsButton" type="button">Export conversations</button>
+            <button class="button button-check" id="importConversationsButton" type="button">Import conversations</button>
+            <button class="button button-check" id="requestPersistentStorageButton" type="button">Request persistent storage</button>
+            <button class="button button-danger" id="clearLocalDataButton" type="button">Clear local conversations</button>
+          </div>
+          <input id="importConversationsInput" type="file" accept="application/json,.json" hidden>
+          <p class="storage-disclaimer">Persistent storage is browser-controlled and may be cleared by the browser. Model assets are not duplicated in conversation storage.</p>
+        </section>
         <section class="device-panel" aria-labelledby="devicePanelTitle">
           <div class="device-panel-header">
             <div>

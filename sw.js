@@ -1,4 +1,4 @@
-const CACHE_NAME = "vwuai-shell-v2";
+const CACHE_NAME = "vwuai-shell-v4";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -14,8 +14,12 @@ const APP_FILES = [
   "./JS/router.js",
   "./JS/events.js",
   "./JS/AI/device-capability.js",
+  "./JS/AI/model-catalog.js",
   "./JS/AI/runtime.js",
   "./JS/AI/inference-worker.js",
+  "./JS/AI/gguf-runtime.js",
+  "./JS/AI/gguf-inference-worker.js",
+  "./JS/Storage/local-database.js",
   "./JS/Chat/chat-controller.js",
   "./JS/Chat/conversation-manager.js",
   "./JS/Chat/message-renderer.js",
@@ -44,6 +48,10 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("fetch", (event) => {

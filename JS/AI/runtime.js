@@ -1,4 +1,4 @@
-const MODEL_CATALOG_URL = new URL("../../Data/model-catalog.json", import.meta.url);
+import { ModelCatalog } from "./model-catalog.js";
 
 let requestSequence = 0;
 
@@ -21,7 +21,7 @@ export class LocalAIRuntime {
     this.worker = null;
     this.pendingRequests = new Map();
     this.initializationPromise = null;
-    this.catalogPromise = null;
+    this.catalog = new ModelCatalog();
     this.runtimeReady = false;
     this.modelLoaded = false;
     this.modelId = null;
@@ -35,32 +35,7 @@ export class LocalAIRuntime {
   }
 
   async getModelCatalog() {
-    if (!this.catalogPromise) {
-      this.catalogPromise = fetch(MODEL_CATALOG_URL)
-        .then((response) => {
-          if (!response.ok) throw new Error(`Model catalog request failed with HTTP ${response.status}.`);
-          return response.json();
-        })
-        .then((catalog) => {
-          if (!Array.isArray(catalog?.models) || catalog.models.length !== 1) {
-            throw new Error("The model catalog must contain exactly one verified model.");
-          }
-          const [model] = catalog.models;
-          if (
-            typeof model.id !== "string"
-            || typeof model.modelId !== "string"
-            || typeof model.name !== "string"
-          ) {
-            throw new Error("The model catalog entry is incomplete.");
-          }
-          return catalog;
-        })
-        .catch((error) => {
-          this.catalogPromise = null;
-          throw error;
-        });
-    }
-    return this.catalogPromise;
+    return this.catalog.load();
   }
 
   async initialize() {
@@ -96,6 +71,26 @@ export class LocalAIRuntime {
       modelId
     });
     return this.request("LOAD_MODEL", { modelId }, { onProgress });
+  }
+
+  cancelModelLoad() {
+    if (!this.worker || this.status.state !== "loading-model") return false;
+    this.worker.terminate();
+    this.worker = null;
+    this.runtimeReady = false;
+    this.modelLoaded = false;
+    this.modelId = null;
+    this.initializationPromise = null;
+    const error = new RuntimeError("The model load was cancelled.", "CANCELLED", "LOAD_MODEL");
+    this.pendingRequests.forEach((request) => request.reject(error));
+    this.pendingRequests.clear();
+    this.publishStatus({
+      state: "cancelled",
+      message: error.message,
+      modelLoaded: false,
+      modelId: null
+    });
+    return true;
   }
 
   async generate(messages, { onToken = () => {}, maxTokens = 1024 } = {}) {
@@ -142,6 +137,20 @@ export class LocalAIRuntime {
     } finally {
       this.isUnloading = false;
     }
+  }
+
+  async getCachedModelStatus(modelId) {
+    if (typeof modelId !== "string" || !modelId) throw new TypeError("A model ID is required.");
+    this.createWorker();
+    return this.request("CACHE_STATUS", { modelId });
+  }
+
+  async removeCachedModel(modelId) {
+    if (this.modelLoaded && this.modelId === modelId) {
+      throw new RuntimeError("Unload this model before removing its cached files.", "MODEL_LOADED", "CACHE_REMOVE");
+    }
+    this.createWorker();
+    return this.request("CACHE_REMOVE", { modelId });
   }
 
   createWorker() {
@@ -196,12 +205,23 @@ export class LocalAIRuntime {
     }
 
     if (message.type === "STATUS") {
-      this.updateRuntimeState(message);
+      const cacheOperation = ["cache-status-ready", "cache-removed"].includes(message.status);
+      if (!cacheOperation) this.updateRuntimeState(message);
       pending?.handlers.onProgress?.(message);
       if (message.complete && pending) {
         this.pendingRequests.delete(message.requestId);
-        pending.resolve({ status: message.status, modelId: message.modelId ?? this.modelId });
+        pending.resolve({
+          status: message.status,
+          modelId: message.modelId ?? this.modelId,
+          ...(pending.cacheStatus ? { cached: pending.cacheStatus.cached } : {})
+        });
       }
+      return;
+    }
+
+    if (message.type === "CACHE_STATUS") {
+      if (pending) pending.cacheStatus = message;
+      pending?.handlers.onCacheStatus?.(message);
       return;
     }
 
@@ -215,13 +235,22 @@ export class LocalAIRuntime {
         this.modelLoaded = false;
         this.modelId = null;
       }
-      this.publishStatus({
-        state: "error",
-        message: error.message,
-        errorCode: error.code,
-        modelLoaded: this.modelLoaded,
-        modelId: this.modelId
-      });
+      if (message.code === "MODEL_DISPOSED") {
+        this.worker?.terminate();
+        this.worker = null;
+        this.runtimeReady = false;
+        this.modelLoaded = false;
+        this.modelId = null;
+      }
+      if (!["CACHE_STATUS", "CACHE_REMOVE"].includes(error.operation)) {
+        this.publishStatus({
+          state: "error",
+          message: error.message,
+          errorCode: error.code,
+          modelLoaded: this.modelLoaded,
+          modelId: this.modelId
+        });
+      }
       if (pending) {
         this.pendingRequests.delete(message.requestId);
         pending.reject(error);

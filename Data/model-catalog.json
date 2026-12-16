@@ -1,13 +1,44 @@
 {
-  "status": "configured",
-  "source": "Hugging Face",
-  "runtime": "WebLLM 0.2.89",
+  "schemaVersion": 1,
+  "source": "WebLLM v0.2.89 prebuiltAppConfig",
   "models": [
     {
-      "id": "llama-3.2-1b-instruct-q4f16-1",
-      "name": "Llama 3.2 1B Instruct (q4f16_1)",
-      "modelId": "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+      "id": "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+      "name": "Llama 3.2 1B Instruct · Q4F16",
+      "runtime": "webllm",
+      "runtimeCompatibility": {
+        "package": "@mlc-ai/web-llm",
+        "version": "0.2.89",
+        "modelId": "Llama-3.2-1B-Instruct-q4f16_1-MLC"
+      },
+      "estimatedDownloadSizeBytes": null,
+      "estimatedVramMb": 879.04,
+      "description": "Instruction-tuned 1B model in the WebLLM prebuilt catalog.",
+      "configuration": {
+        "contextWindow": 4096,
+        "quantization": "q4f16_1",
+        "requiredFeatures": []
+      },
       "repository": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC"
+    },
+    {
+      "id": "Llama-3.2-1B-Instruct-q4f32_1-MLC",
+      "name": "Llama 3.2 1B Instruct · Q4F32",
+      "runtime": "webllm",
+      "runtimeCompatibility": {
+        "package": "@mlc-ai/web-llm",
+        "version": "0.2.89",
+        "modelId": "Llama-3.2-1B-Instruct-q4f32_1-MLC"
+      },
+      "estimatedDownloadSizeBytes": null,
+      "estimatedVramMb": 1128.82,
+      "description": "Instruction-tuned 1B model in the WebLLM prebuilt catalog.",
+      "configuration": {
+        "contextWindow": 4096,
+        "quantization": "q4f32_1",
+        "requiredFeatures": []
+      },
+      "repository": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f32_1-MLC"
     }
   ]
 }

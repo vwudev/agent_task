@@ -168,6 +168,7 @@ export class ChatController {
       const currentElement = [...this.elements.messageList.querySelectorAll("[data-message-id]")]
         .find((candidate) => candidate.dataset.messageId === message.id);
       if (currentElement && currentElement !== element) updateMessageElement(currentElement, message);
+      this.manager.notifyChange();
       this.scrollToLatest();
     });
   }

@@ -76,13 +76,15 @@
 
 .model-notice {
   display: grid;
-  gap: 9px;
+  gap: 8px;
   position: absolute;
   z-index: 3;
   top: calc(100% + 8px);
   right: 0;
-  width: min(320px, calc(100vw - 32px));
-  padding: 13px;
+  width: min(390px, calc(100vw - 28px));
+  max-height: min(78vh, 760px);
+  overflow-y: auto;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -101,7 +103,8 @@
 
 .model-notice h2 {
   margin: 0;
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
 }
 
 .model-notice p {
@@ -113,6 +116,48 @@
 
 .model-status {
   overflow-wrap: anywhere;
+}
+
+.model-field-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 620;
+}
+
+.model-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+}
+
+.model-file-input {
+  padding: 5px;
+}
+
+.model-file-input::file-selector-button {
+  margin-right: 8px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+}
+
+.model-description,
+.model-disclaimer {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px !important;
+  line-height: 1.45;
 }
 
 .model-progress {
@@ -130,8 +175,93 @@
   flex: 1;
 }
 
-.model-disclaimer {
-  font-size: 10px !important;
+.model-full-button {
+  width: 100%;
+}
+
+.model-cache-delete {
+  width: 100%;
+}
+
+.custom-model-section,
+.model-cache-section {
+  display: grid;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.custom-model-section h3,
+.model-cache-header h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.custom-model-section form {
+  display: grid;
+  gap: 7px;
+}
+
+.model-inline-field {
+  display: flex;
+  gap: 6px;
+}
+
+.model-inline-field .model-field {
+  flex: 1;
+}
+
+.model-inline-field .button-check,
+.model-cache-header .button-check {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+}
+
+.model-cache-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cached-model-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cached-model-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.cached-model-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cached-model-remove {
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.cached-model-remove:disabled,
+.button-check:disabled {
+  cursor: wait;
+  opacity: 0.55;
 }
 
 .button-icon {
@@ -335,4 +465,90 @@
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-strong);
+}
+
+.network-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.network-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5d9a70;
+}
+
+.network-indicator[data-online="false"] .network-dot {
+  background: #b36a43;
+}
+
+.storage-panel {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.storage-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+
+.storage-summary div {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-muted);
+}
+
+.storage-summary dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.storage-summary dd {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 620;
+}
+
+.storage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-danger {
+  padding: 7px 10px;
+  border-color: #a85a5a;
+  color: #a85a5a;
+  font-size: 11px;
+  font-weight: 620;
+}
+
+.button-danger:hover {
+  background: rgb(168 90 90 / 10%);
+}
+
+.app-notification {
+  position: fixed;
+  z-index: 20;
+  right: 18px;
+  bottom: 18px;
+  max-width: min(390px, calc(100vw - 36px));
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 12px;
 }

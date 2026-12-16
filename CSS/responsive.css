@@ -97,6 +97,22 @@
     gap: 6px;
   }
 
+  .network-indicator {
+    margin-left: 6px;
+  }
+
+  #networkIndicatorLabel {
+    display: none;
+  }
+
+  .model-notice {
+    position: fixed;
+    top: 68px;
+    right: 8px;
+    width: min(390px, calc(100vw - 16px));
+    max-height: calc(100dvh - 80px);
+  }
+
   .button-model {
     min-height: 34px;
     padding: 0 8px;
