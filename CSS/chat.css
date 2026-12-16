@@ -1,0 +1,382 @@
+.welcome-panel {
+  width: min(100%, 540px);
+  align-self: center;
+  margin: auto;
+  padding: 35px 0;
+  text-align: center;
+}
+
+.welcome-mark {
+  width: 45px;
+  height: 45px;
+  margin: 0 auto 24px;
+  border-radius: 15px;
+  font-size: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.welcome-panel h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 610;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+.welcome-copy {
+  max-width: 390px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 34px;
+  text-align: left;
+}
+
+.suggestion-card {
+  display: flex;
+  min-height: 73px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.suggestion-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--accent-soft);
+}
+
+.suggestion-card > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.suggestion-card strong {
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.suggestion-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.suggestion-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--surface-muted);
+  color: var(--accent-strong);
+}
+
+.message-list {
+  display: grid;
+  width: 100%;
+  gap: 16px;
+  margin: auto 0;
+  padding: 25px 0;
+}
+
+.message-list:empty {
+  display: none;
+}
+
+.message {
+  width: fit-content;
+  max-width: min(88%, 680px);
+  justify-self: start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.message-user {
+  justify-self: end;
+  border-color: color-mix(in srgb, var(--accent) 23%, var(--line));
+  border-radius: 14px 14px 4px 14px;
+  background: var(--accent-soft);
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.message-role {
+  font-size: 10px;
+  font-weight: 680;
+}
+
+.message-timestamp {
+  color: var(--subtle);
+  font-size: 10px;
+}
+
+.copy-button {
+  margin-left: auto;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.copy-button:hover {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.message-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.message-content > :first-child {
+  margin-top: 0;
+}
+
+.message-content > :last-child {
+  margin-bottom: 0;
+}
+
+.message-content p,
+.message-content ul,
+.message-content ol,
+.message-content blockquote,
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4,
+.message-content h5,
+.message-content h6 {
+  margin: 0.65em 0;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.message-content h1 {
+  font-size: 1.45em;
+}
+
+.message-content h2 {
+  font-size: 1.3em;
+}
+
+.message-content h3,
+.message-content h4,
+.message-content h5,
+.message-content h6 {
+  font-size: 1.1em;
+}
+
+.message-content a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.message-content blockquote {
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.inline-code,
+.code-block pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.inline-code {
+  padding: 0.12em 0.35em;
+  border-radius: 5px;
+  background: var(--surface-muted);
+  font-size: 0.9em;
+}
+
+.code-block {
+  min-width: min(100%, 300px);
+  overflow: hidden;
+  margin: 0.75em 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+}
+
+.code-toolbar {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+.code-language {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.code-block pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.token-keyword {
+  color: #8251a8;
+}
+
+.token-string {
+  color: #34805d;
+}
+
+.token-comment {
+  color: #858c95;
+  font-style: italic;
+}
+
+.token-number {
+  color: #b36a2c;
+}
+
+.token-function {
+  color: #2672a5;
+}
+
+.token-property {
+  color: #a04e73;
+}
+
+.token-operator,
+.token-punctuation {
+  color: var(--muted);
+}
+
+.token-tag {
+  color: #a04e73;
+}
+
+.message-state,
+.message-error {
+  margin: 9px 0 0;
+  font-size: 11px;
+}
+
+.message-state {
+  color: var(--muted);
+}
+
+.message-state.message-cancelled {
+  color: var(--subtle);
+}
+
+.message-state.message-cancelled::before {
+  display: none;
+}
+
+.message-state::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+  animation: status-pulse 1.1s ease-in-out infinite alternate;
+}
+
+.message-error {
+  color: #bd4d4d;
+}
+
+@keyframes status-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.foundation-notice {
+  justify-self: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.composer {
+  display: flex;
+  min-height: 58px;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 9px 10px 9px 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 3px 14px rgb(20 30 25 / 4%);
+}
+
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--line));
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 38px;
+  max-height: 140px;
+  resize: vertical;
+  padding: 9px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.composer textarea::placeholder {
+  color: var(--subtle);
+}
+
+.composer-caption {
+  margin: 8px 0 0;
+  color: var(--subtle);
+  font-size: 10px;
+  text-align: center;
+}

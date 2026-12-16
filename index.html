@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f8">
+    <meta name="description" content="A calm, browser-based home for private, local AI conversations.">
+    <title>VwuAI — Local AI Chat</title>
+    <link rel="icon" href="./Assets/icons/vwuai.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./CSS/main.css">
+    <link rel="stylesheet" href="./CSS/layout.css">
+    <link rel="stylesheet" href="./CSS/chat.css">
+    <link rel="stylesheet" href="./CSS/components.css">
+    <link rel="stylesheet" href="./CSS/responsive.css">
+    <script type="module" src="./JS/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Conversation navigation">
+        <a class="brand" href="#/chat" aria-label="VwuAI home">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>VwuAI</span>
+        </a>
+        <button class="button button-icon close-sidebar-button" id="closeSidebarButton" type="button"
+                aria-label="Close conversation history">×</button>
+
+        <button class="button button-primary new-chat-button" id="newChatButton" type="button">
+          <span class="icon" aria-hidden="true">＋</span>
+          <span>New conversation</span>
+        </button>
+
+        <nav class="history-section" aria-labelledby="historyHeading">
+          <h2 class="section-label" id="historyHeading">Recent</h2>
+          <ul class="conversation-list" id="conversationList" aria-label="Recent conversations">
+            <li class="history-empty" id="historyEmpty">Your conversations will appear here.</li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <p class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Designed for on-device AI</p>
+          <button class="button button-quiet settings-button" id="settingsButton" type="button">
+            <span class="icon" aria-hidden="true">⚙</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </aside>
+      <button class="mobile-sidebar-backdrop" id="sidebarBackdrop" type="button"
+              aria-label="Close conversation history" hidden></button>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-title">
+            <span class="mobile-brand" aria-hidden="true">VwuAI</span>
+            <span class="topbar-caption" id="activeConversationTitle">Private AI, on your terms</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="button button-icon mobile-history-button" id="mobileHistoryButton" type="button"
+                    aria-label="Open conversation history" aria-controls="sidebar" aria-expanded="false">
+              <span aria-hidden="true">☰</span>
+            </button>
+            <button class="button button-icon mobile-new-chat" id="mobileNewChatButton" type="button"
+                    aria-label="Start a new conversation" title="New conversation">
+              <span aria-hidden="true">＋</span>
+            </button>
+            <div class="model-picker">
+              <button class="button button-model" id="modelButton" type="button"
+                      aria-expanded="false" aria-controls="modelNotice">
+                <span class="model-indicator" aria-hidden="true"></span>
+                <span id="modelButtonLabel">Llama 3.2 1B</span>
+                <span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <section class="model-notice" id="modelNotice" aria-labelledby="modelPanelTitle" hidden>
+                <h2 id="modelPanelTitle">Llama 3.2 1B Instruct</h2>
+                <p>Model files are downloaded from Hugging Face and run in this browser. The first load requires an internet connection and enough GPU resources.</p>
+                <progress class="model-progress" id="modelProgress" max="1" hidden></progress>
+                <p class="model-status" id="modelStatus" role="status">Load the local model to enable inference.</p>
+                <div class="model-actions">
+                  <button class="button button-check" id="loadModelButton" type="button">Load model</button>
+                  <button class="button button-check" id="unloadModelButton" type="button" hidden>Unload model</button>
+                </div>
+                <p class="model-disclaimer">Model availability depends on your browser, GPU, network, and local storage limits.</p>
+              </section>
+            </div>
+            <button class="button button-icon theme-button" id="themeButton" type="button"
+                    aria-label="Switch to dark theme" title="Switch theme">
+              <span class="theme-icon" aria-hidden="true">◐</span>
+            </button>
+            <button class="button button-icon mobile-settings" id="mobileSettingsButton" type="button"
+                    aria-label="Open settings" title="Settings">
+              <span aria-hidden="true">⚙</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="chat-area" aria-label="Chat workspace">
+          <div class="conversation-view" id="conversationView" aria-live="polite">
+            <div class="welcome-panel" id="welcomePanel">
+              <div class="welcome-mark" aria-hidden="true">V</div>
+              <p class="eyebrow">YOUR PRIVATE WORKSPACE</p>
+              <h1>A little space for big ideas.</h1>
+              <p class="welcome-copy">Start a conversation when you're ready. Your local AI tools will live here.</p>
+              <div class="suggestion-grid" aria-label="Conversation starters">
+                <button class="suggestion-card" type="button" data-prompt="Help me organize my thoughts about…">
+                  <span class="suggestion-icon" aria-hidden="true">↗</span>
+                  <span><strong>Think it through</strong><small>Explore an idea step by step</small></span>
+                </button>
+                <button class="suggestion-card" type="button" data-prompt="Help me write a first draft of…">
+                  <span class="suggestion-icon" aria-hidden="true">✎</span>
+                  <span><strong>Find the words</strong><small>Get started on a first draft</small></span>
+                </button>
+              </div>
+            </div>
+            <div class="message-list" id="messageList"></div>
+          </div>
+        </section>
+
+        <footer class="composer-area">
+          <form class="composer" id="chatForm">
+            <label class="visually-hidden" for="messageInput">Message</label>
+            <textarea id="messageInput" name="message" rows="1" maxlength="4000"
+                      placeholder="Write a message..." required></textarea>
+            <button class="button button-send" id="sendButton" type="submit" aria-label="Send message" disabled>
+              <span aria-hidden="true">↑</span>
+            </button>
+            <button class="button button-stop" id="stopGenerationButton" type="button" aria-label="Stop generation" hidden>
+              <span aria-hidden="true">■</span>
+            </button>
+          </form>
+          <p class="composer-caption" id="composerCaption">Load the local model from the model menu before sending. Messages stay in this page session.</p>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">PREFERENCES</p>
+          <h2 id="settingsTitle">Settings</h2>
+        </div>
+        <button class="button button-icon" id="closeSettingsButton" type="button" aria-label="Close settings">×</button>
+      </div>
+      <div class="settings-content">
+        <div>
+          <h3>Appearance</h3>
+          <p>Choose a comfortable theme for this visit.</p>
+        </div>
+        <div class="theme-options" role="group" aria-label="Color theme">
+          <button class="button theme-option" type="button" data-theme-choice="light">Light</button>
+          <button class="button theme-option" type="button" data-theme-choice="dark">Dark</button>
+        </div>
+        <section class="device-panel" aria-labelledby="devicePanelTitle">
+          <div class="device-panel-header">
+            <div>
+              <h3 id="devicePanelTitle">Device capabilities</h3>
+              <p>Check browser support on this device. This check does not start inference.</p>
+            </div>
+            <button class="button button-check" id="checkCapabilitiesButton" type="button">
+              Check device
+            </button>
+          </div>
+          <dl class="capability-grid" id="capabilityResults" aria-live="polite">
+            <div><dt>Browser compatibility</dt><dd id="compatibilityStatus">Not checked</dd></div>
+            <div><dt>Secure context</dt><dd id="secureContextStatus">Not checked</dd></div>
+            <div><dt>WebGPU API</dt><dd id="webGPUStatus">Not checked</dd></div>
+            <div><dt>GPU adapter</dt><dd id="gpuAdapterStatus">Not checked</dd></div>
+            <div><dt>Web Workers</dt><dd id="workerStatus">Not checked</dd></div>
+            <div><dt>IndexedDB</dt><dd id="indexedDBStatus">Not checked</dd></div>
+            <div><dt>Storage API</dt><dd id="storageApiStatus">Not checked</dd></div>
+            <div><dt>OPFS</dt><dd id="opfsStatus">Not checked</dd></div>
+            <div><dt>Estimated usage</dt><dd id="storageUsage">Not checked</dd></div>
+            <div><dt>Estimated quota</dt><dd id="storageQuota">Not checked</dd></div>
+            <div class="capability-wide"><dt>Local inference readiness</dt><dd id="inferenceStatus">Not checked</dd></div>
+          </dl>
+          <p class="adapter-details" id="adapterDetails" hidden></p>
+          <p class="storage-disclaimer">
+            Browser storage figures are estimates, not guaranteed model capacity or free disk space.
+          </p>
+          <ul class="capability-warnings" id="capabilityWarnings" aria-live="polite">
+            <li>Run a check to see this browser's available capabilities.</li>
+          </ul>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>

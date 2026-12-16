@@ -1,0 +1,18 @@
+{
+  "name": "VwuAI — Local AI Chat",
+  "short_name": "VwuAI",
+  "description": "A browser-based home for private, local AI conversations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f8",
+  "theme_color": "#f6f7f8",
+  "icons": [
+    {
+      "src": "./Assets/icons/vwuai.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

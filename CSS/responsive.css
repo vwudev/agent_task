@@ -1,0 +1,191 @@
+.mobile-new-chat,
+.mobile-history-button,
+.mobile-settings {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+
+  .sidebar {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .topbar {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .chat-area {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .composer-area {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar.mobile-open {
+    position: fixed;
+    z-index: 8;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: min(var(--sidebar-width), 86vw);
+    height: 100dvh;
+    min-height: 100vh;
+    box-shadow: var(--shadow);
+  }
+
+  .sidebar .close-sidebar-button {
+    position: absolute;
+    top: 24px;
+    right: 12px;
+    display: inline-flex;
+  }
+
+  .mobile-sidebar-backdrop:not([hidden]) {
+    position: fixed;
+    z-index: 7;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgb(16 20 18 / 38%);
+  }
+
+  .topbar {
+    min-height: 60px;
+    padding: 0 15px;
+  }
+
+  .topbar-title {
+    gap: 9px;
+  }
+
+  .mobile-brand,
+  .mobile-history-button,
+  .mobile-new-chat,
+  .mobile-settings {
+    display: inline-flex;
+  }
+
+  .mobile-brand {
+    font-size: 15px;
+    font-weight: 720;
+    letter-spacing: -0.04em;
+  }
+
+  .topbar-caption {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .button-model {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .button-model .model-indicator {
+    display: none;
+  }
+
+  .button-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .chat-area {
+    padding: 15px 16px 8px;
+  }
+
+  .conversation-view {
+    min-height: 100%;
+  }
+
+  .welcome-panel {
+    padding: 20px 0;
+  }
+
+  .welcome-mark {
+    margin-bottom: 18px;
+  }
+
+  .welcome-copy {
+    font-size: 13px;
+  }
+
+  .suggestion-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .suggestion-card {
+    min-height: 62px;
+  }
+
+  .composer-area {
+    padding: 8px 13px 15px;
+  }
+
+  .composer {
+    min-height: 54px;
+    padding-left: 13px;
+  }
+
+  .composer-caption {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-new-chat {
+    display: none;
+  }
+
+  .button-model {
+    max-width: 106px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .settings-dialog {
+    padding: 18px;
+  }
+
+  .device-panel-header {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
